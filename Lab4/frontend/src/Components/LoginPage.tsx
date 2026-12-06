@@ -5,7 +5,6 @@ export default function LoginPage(){
     const auth = useAuthForm("login");
     return ( 
         <div>
-            <h2>Login</h2>
             <FormComponent {...auth} currentPage="login" nextPage="register" />
         </div>
     );

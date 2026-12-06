@@ -54,9 +54,11 @@ server.get("/users", async (request, response) => {
 //POST register route to create new users
 server.post("/register", async(request, response) => {
     const { username, password } = request.body;
+    console.log(request.body);
     try {
         const hashedPassword = await bcrypt.hash(password, 10)
         const newUser = new User({username, password: hashedPassword});
+        await newUser.save();
         response.status(200).send({message: `User ${username} is created`});
     } catch (error) {
         if(error instanceof mongoose.mongo.MongoServerError && error.code === 11000){
@@ -71,7 +73,7 @@ server.post("/login", async (request, response) => {
     const { username, password} = request.body;
     try {
         //first we check idf the username exists on the DB
-        const loginUser = await User.findOne({username})
+        const loginUser = await User.findOne({username});
         if(!loginUser){
             return response
             .status(400)

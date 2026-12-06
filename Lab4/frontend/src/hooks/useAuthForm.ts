@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import type { AuthFormData, AuthMode } from "../types/authTypes";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -22,7 +22,7 @@ export default function useAuthForm(mode: AuthMode){
         }));
     };
 
-    const handleOnSubmit = async (e: ChangeEvent<HTMLFormElement>) => {
+    const handleOnSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setLoading(true);
         setPostResponse("");
@@ -39,9 +39,8 @@ export default function useAuthForm(mode: AuthMode){
                         expires: 1 / 24,
                     });
                     navigate("/private");
-                } 
-                else {
-                    setPostResponse("Auyhentification Token Not Found")
+                } else {
+                    setPostResponse("Authentification Token Not Found")
                 }
             } else {
                 setFormData({
@@ -50,7 +49,7 @@ export default function useAuthForm(mode: AuthMode){
                 })
             }
         } catch (error) {
-            if(axios.isAxiosError<{message: string}>(error)){
+            if(axios.isAxiosError<{ message: string }>(error)) {
                 setPostResponse(error.response?.data.message ?? "Unable to connect. Please try again",
                 );
             } else {
